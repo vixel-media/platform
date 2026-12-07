@@ -5,7 +5,7 @@
   sabe a dónde van los datos. Para cambiar de destino se cambia solo la
   línea de abajo:
 
-  - Etapa 1: adaptador local (muestra el registro en la consola).
-  - Etapa 2: adaptador a planilla o a servidor propio (por decidir).
+  - Hoy: adaptador local (muestra el registro en la consola).
+  - Etapa 2: adaptador a Supabase (tabla inquiries), ver docs/contrato-registro.md.
 */
 export { submitRegistration } from "./submit-local.js";

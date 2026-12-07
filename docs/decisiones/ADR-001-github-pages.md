@@ -1,6 +1,6 @@
 # ADR-001 · GitHub Pages como hosting de las etapas 1 y 2
 
-- Estado: Aceptada
+- Estado: Aceptada. La reemplaza el [ADR-010](ADR-010-cloudflare-y-dominio.md) cuando el sitio esté publicado en el dominio (Etapa 1)
 - Fecha: 2026-12-04
 
 ## Contexto

@@ -5,8 +5,8 @@
   son obligatorios y qué valores se aceptan. docs/contrato-registro.md lo
   explica en palabras. Si cambia una regla, se cambia acá y en ese documento.
 
-  Cuando llegue la etapa 2 (planilla) o la 3 (base de datos), las columnas
-  salen de este contrato.
+  En la Etapa 2, la tabla inquiries de la base de datos (Supabase) sale de
+  este contrato: mismas columnas y mismas reglas.
 */
 
 export const CONTRACT_VERSION = 1;

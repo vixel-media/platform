@@ -1,6 +1,6 @@
 # Flujo de trabajo con Git
 
-Actualizado: 4/12/2026
+Actualizado: 7/12/2026
 
 Cada tarea sigue el mismo ciclo. Los comandos van en la terminal de VS Code (*Terminal → Nueva terminal*), parada en la carpeta `platform`.
 
@@ -10,7 +10,7 @@ Cada tarea sigue el mismo ciclo. Los comandos van en la terminal de VS Code (*Te
 - **Commit:** una foto guardada de tus cambios, con un mensaje que dice qué hiciste.
 - **Push:** subir tus commits a GitHub.
 - **Pull Request (PR):** el pedido para unir tu rama a `main`. Es donde se revisa antes de publicar.
-- **Merge:** unir la rama a `main`. Al unir, la página se vuelve a publicar sola.
+- **Merge:** unir la rama a `main`. Al unir, el sitio se vuelve a publicar solo: hoy en GitHub Pages y, desde la Etapa 1, en Cloudflare.
 
 ## El ciclo de cada tarea
 
@@ -30,7 +30,7 @@ git commit -m "feat: describe what you did"
 git push -u origin feat/nombre-de-la-tarea
 ```
 
-5. En GitHub: **Compare & pull request** → completá la descripción → **Create pull request**.
+5. En GitHub: **Compare & pull request** → completá la descripción → **Create pull request**. Desde la Etapa 1, Cloudflare agrega al PR un link de **vista previa** con el sitio tal como quedaría.
 6. Pedile a Claude "revisá la Tarea N". Si hay cambios, los hacés en la misma rama, `git add .`, `git commit` y `git push` (sin `-u`): el PR se actualiza solo.
 7. Cuando está aprobado: **Merge pull request** → **Delete branch**.
 8. En tu compu:
@@ -55,8 +55,20 @@ Formato: `tipo: qué hiciste`, en inglés, corto y en presente. Los tipos son lo
 
 - `feat: add registration form markup`
 - `fix: trim spaces before validating name`
-- `docs: add ADR-008 about stage 2 destination`
+- `docs: add ADR-013 about the contact form at launch`
 - `chore: add self-hosted fonts`
+
+## Lo que nunca entra al repositorio
+
+El repositorio guarda código y documentación, nunca datos ni secretos ([ADR-012](decisiones/ADR-012-seguridad-y-datos.md)):
+
+- **Claves y contraseñas:** van en `.env`, que Git ignora. La clave secreta de Supabase (`sb_secret_...`) nunca se escribe en un archivo del repositorio.
+- **Planillas, exportaciones y backups con datos reales:** van en `datos/`, que Git ignora.
+- **Antes de cada commit**, mirá la lista de `git status`. Si aparece un `.xlsx`, un `.env` o algo de `datos/`, no hagas `git add .`: avisale a Claude.
+
+Si algo sensible llegó a subirse, borrarlo en un commit nuevo **no alcanza**, porque queda en el historial. Hay que cambiar la clave (rotarla) y pedir ayuda para limpiar el historial.
+
+Los cambios de la base de datos (Etapa 2) también siguen este ciclo: cada migración en `supabase/migrations/` entra por Pull Request.
 
 ## Comandos para orientarte
 

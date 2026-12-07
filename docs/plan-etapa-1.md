@@ -1,57 +1,56 @@
-# Plan de la etapa 1 · Vitrina
+# Plan de la Etapa 1 · Publicación del sitio institucional
 
-Actualizado: 4/12/2026 · Versión al cerrar: `v0.1.0`
+Actualizado: 7/12/2026 · Versión al cerrar: `v0.1.0`
 
-**Objetivo:** la home de Vixel Media (consultora de datos y tecnología) publicada en `https://vixel-media.github.io/platform/`, con un formulario para pedir una sesión de claridad que valida los datos y muestra el registro en la consola del navegador. No guarda nada y no se difunde.
+**Objetivo:** la home de Vixel Media publicada en el dominio de la empresa, con HTTPS, desde Cloudflare, sin cortar el correo ni perder visitas del WordPress anterior ([documento 02](proyecto/02-etapas-de-desarrollo.md#etapa-1-publicación-del-sitio-institucional)).
 
-**Forma de trabajo:** Claude armó el esqueleto (estructura, estilos, tema, contrato, publicación y documentación). Vos escribís las partes que más enseñan. Cada tarea va en su propia rama y se une con un Pull Request; antes de unirlo, pedile a Claude "revisá la Tarea N" y él lee los archivos de tu carpeta.
+**Criterio de salida:** el sitio es accesible desde el dominio, funciona en los principales navegadores y no presenta errores críticos.
+
+**Antes de empezar:** la Etapa 0 tiene que tener completos el inventario de DNS y correo (0.2) y el de WordPress (0.3), y cerradas las decisiones D1 y D4. La Parte A se puede hacer en paralelo con la Etapa 0.
+
+**Forma de trabajo:**
+- Las partes A y B son código: vos escribís y Claude revisa ("revisá la Tarea N").
+- La Parte C se hace en paneles (Cloudflare, registrador del dominio, hosting), con tus accesos. Claude prepara los archivos de configuración y las listas de control.
+
+Cada tarea va en su propia rama y entra por Pull Request ([flujo-git.md](flujo-git.md)). La antigua Tarea 0 (primer Pull Request) ahora es la [tarea 0.1 de la Etapa 0](plan-etapa-0.md#01--subir-el-código-al-repositorio-primer-pull-request).
 
 ## Tareas
 
-| # | Tarea | Quién | Archivo | Rama sugerida |
+| # | Tarea | Parte | Archivo o lugar | Rama sugerida |
 |---|---|---|---|---|
-| 0 | Subir el esqueleto y activar Pages | Vos | todo el repositorio | `chore/project-scaffold` |
-| 1 | Agregar las fuentes | Vos | `web/fonts/` | `chore/self-hosted-fonts` |
-| 2 | Escribir el formulario en HTML | Vos | `web/index.html` | `feat/registration-form-markup` |
-| 3 | Programar el adaptador local | Vos | `web/js/submit/submit-local.js` | `feat/local-submit-adapter` |
-| 4 | Programar la lógica del formulario | Vos | `web/js/form.js` | `feat/registration-form-logic` |
-| 5 | Cerrar la etapa | Juntos | docs + versión `v0.1.0` | `docs/close-stage-1` |
+| 1 | Agregar las fuentes | A · Terminar el sitio | `web/fonts/` | `chore/self-hosted-fonts` |
+| 2 | Escribir el formulario en HTML | A | `web/index.html` | `feat/registration-form-markup` |
+| 3 | Programar el adaptador local | A | `web/js/submit/submit-local.js` | `feat/local-submit-adapter` |
+| 4 | Programar la lógica del formulario | A | `web/js/form.js` | `feat/registration-form-logic` |
+| 5 | Aplicar la decisión D1 sobre el formulario | B · Preparar para producción | `web/` | `feat/contact-at-launch` |
+| 6 | Texto de privacidad | B | `web/privacidad.html` | `docs/privacy-notice` |
+| 7 | Página 404 y redirecciones desde WordPress | B | `web/404.html`, `web/_redirects` | `feat/redirects` |
+| 8 | Metadatos para compartir y revisión final | B | `web/index.html` | `chore/launch-meta` |
+| 9 | Respaldos antes de tocar nada | C · Publicar en el dominio | Hosting y WordPress | — |
+| 10 | Cloudflare: cuenta, zona y servidores de nombres | C | Cloudflare y registrador | — |
+| 11 | Conectar el repositorio a Cloudflare | C | `wrangler.jsonc` | `chore/cloudflare-workers` |
+| 12 | Dominio y HTTPS | C | Cloudflare | — |
+| 13 | Verificación y plan de vuelta atrás | C | — | — |
+| 14 | Cerrar la etapa | Juntos | docs, GitHub Pages, versión | `docs/close-stage-1` |
 
-- [ ] Tarea 0 · Subir el esqueleto y activar Pages
 - [ ] Tarea 1 · Agregar las fuentes
 - [ ] Tarea 2 · Escribir el formulario en HTML
 - [ ] Tarea 3 · Programar el adaptador local
 - [ ] Tarea 4 · Programar la lógica del formulario
-- [ ] Tarea 5 · Cerrar la etapa
+- [ ] Tarea 5 · Aplicar la decisión D1 sobre el formulario
+- [ ] Tarea 6 · Texto de privacidad
+- [ ] Tarea 7 · Página 404 y redirecciones desde WordPress
+- [ ] Tarea 8 · Metadatos para compartir y revisión final
+- [ ] Tarea 9 · Respaldos antes de tocar nada
+- [ ] Tarea 10 · Cloudflare: cuenta, zona y servidores de nombres
+- [ ] Tarea 11 · Conectar el repositorio a Cloudflare
+- [ ] Tarea 12 · Dominio y HTTPS
+- [ ] Tarea 13 · Verificación y plan de vuelta atrás
+- [ ] Tarea 14 · Cerrar la etapa
 
 ---
 
-## Tarea 0 · Subir el esqueleto y activar Pages
-
-Es tu primer ciclo completo: rama → commit → push → Pull Request → unir. Los comandos están explicados en [`flujo-git.md`](flujo-git.md).
-
-1. Abrí la carpeta `platform` en VS Code y una terminal (*Terminal → Nueva terminal*).
-2. Creá a mano el archivo `.github/workflows/deploy-pages.yml` (en VS Code: *Nuevo archivo* y escribí la ruta completa; las carpetas se crean solas) y pegá el contenido que te pasó Claude. Es el único archivo que Claude no puede escribir desde afuera: los workflows ejecutan código en GitHub, así que tu compu los protege.
-3. Creá la rama, guardá los cambios y subilos:
-   ```
-   git switch -c chore/project-scaffold
-   git add .
-   git commit -m "chore: add project scaffold"
-   git push -u origin chore/project-scaffold
-   ```
-   La primera vez que subas algo, se abre el navegador para que autorices a Git con tu cuenta de GitHub.
-4. **Antes de unir**, activá Pages: en GitHub, repositorio `platform` → *Settings* → *Pages* → en *Build and deployment*, *Source* = **GitHub Actions**.
-5. En GitHub va a aparecer un aviso amarillo con el botón **Compare & pull request**. Tocalo, revisá la lista de archivos y tocá **Create pull request**. Después, **Merge pull request** y **Delete branch**.
-6. En la pestaña *Actions* vas a ver correr "Publicar en GitHub Pages". Cuando termine en verde, la página está en `https://vixel-media.github.io/platform/`.
-7. Volvé a `main` en tu compu y traé lo que se unió:
-   ```
-   git switch main
-   git pull
-   ```
-
-**Terminado cuando:** la página se ve online, el botón de la luna/sol cambia el tema, y en tu compu estás en `main` actualizado.
-
----
+# Parte A · Terminar el sitio
 
 ## Tarea 1 · Agregar las fuentes
 
@@ -149,22 +148,151 @@ import("./js/submit/index.js").then((m) => m.submitRegistration({ prueba: true }
 
 ---
 
-## Tarea 5 · Cerrar la etapa (juntos)
+# Parte B · Preparar para producción
 
-1. Revisión final de Claude sobre todo el código.
-2. Actualizar los documentos si algo cambió en el camino.
-3. Marcar la versión:
+Al publicar en el dominio, la página deja de ser privada: vence el [ADR-007](decisiones/ADR-007-sin-persistencia-ni-analitica.md). Estas tareas cubren lo que ese ADR pedía antes de difundirla.
+
+## Tarea 5 · Aplicar la decisión D1 sobre el formulario
+
+El formulario de las Tareas 2 a 4 no guarda nada: si alguien real lo completa en el dominio, la consulta se pierde. Según lo que se decida en la Etapa 0:
+
+- **Opción a (recomendada): contacto directo hasta la Etapa 2.**
+  - Se oculta el formulario y en su lugar va un botón que abre el mail (`mailto:`) o WhatsApp con un texto precargado.
+  - El código del formulario queda en el repositorio, listo para encenderse.
+  - En la Etapa 2, el adaptador nuevo lo conecta a la base y se vuelve a mostrar.
+- **Opción b: conectar el formulario antes.** Requiere adelantar de la Etapa 2 la tabla `inquiries` con su política de inserción ([contrato](contrato-registro.md#etapa-2-de-contrato-a-tabla)) y escribir `web/js/submit/submit-supabase.js`. Después se cambia una línea en `submit/index.js`.
+
+**Terminado cuando:** ninguna consulta real se puede perder, y la decisión quedó registrada en un ADR nuevo.
+
+## Tarea 6 · Texto de privacidad
+
+Si el sitio pide datos (formulario o contacto), tiene que decir para qué se usan, por cuánto tiempo y cómo pedir que se borren. En Argentina rige la Ley 25.326 ([documento 01, sección 8](proyecto/01-descripcion-y-alcance.md#8-requisitos-no-funcionales)).
+
+1. Escribí `web/privacidad.html`, con el mismo encabezado y pie que la home.
+2. Enlazala desde el pie y desde el texto del consentimiento.
+3. Cuando el texto esté listo, cambiá `CONSENT_VERSION` en `web/js/contract.js` de `"borrador-0"` a la fecha del texto (ej.: `"2027-01"`).
+
+Este plan no reemplaza el consejo de un profesional: conviene que alguien con conocimiento legal revise el texto.
+
+## Tarea 7 · Página 404 y redirecciones desde WordPress
+
+- **Página 404:** `web/404.html`, con el estilo del sitio y un enlace a la home. Cloudflare la muestra cuando una dirección no existe.
+- **Redirecciones:** `web/_redirects`. Cada línea lleva la dirección vieja, la nueva y el código `301` (mudanza permanente). Sale del inventario de la [tarea 0.3](plan-etapa-0.md#03--inventario-del-sitio-wordpress). Ejemplo:
+
+```text
+/contacto/        /#registro      301
+/servicios/       /#servicios     301
+```
+
+**Terminado cuando:** cada dirección vieja con visitas lleva a un lugar útil del sitio nuevo.
+
+## Tarea 8 · Metadatos para compartir y revisión final
+
+1. En `web/index.html`, agregá las etiquetas `og:title`, `og:description` y `og:image`, para que el link se vea bien al compartirlo en WhatsApp o LinkedIn.
+2. **Quitá la línea `<meta name="robots" content="noindex, nofollow">`.** Hacelo recién en el último Pull Request antes de la Parte C, porque desde ese momento los buscadores pueden mostrar el sitio.
+3. Pasale al sitio el informe de **Lighthouse** (en Chrome: F12 → pestaña *Lighthouse*) en celular y compu.
+
+**Terminado cuando:** Lighthouse no marca errores de accesibilidad ni de buenas prácticas y el link se ve bien al compartirlo.
+
+---
+
+# Parte C · Publicar en el dominio
+
+Estas tareas tocan el dominio real. Hacelas en un momento tranquilo, en orden, y con el inventario de la [tarea 0.2](plan-etapa-0.md#02--inventario-de-dominio-dns-y-correo) abierto al lado.
+
+## Tarea 9 · Respaldos antes de tocar nada
+
+1. **WordPress:** descargá una copia de los archivos y de la base de datos, desde el panel del hosting o con un plugin de respaldo.
+2. **DNS:** exportá la zona DNS completa, si no lo hiciste en la Etapa 0.
+3. Guardá todo en `datos/backups-wordpress/` (no va al repositorio) y en una copia fuera de tu compu.
+
+**Terminado cuando:** podrías reconstruir el sitio viejo y su DNS solo con esos archivos.
+
+## Tarea 10 · Cloudflare: cuenta, zona y servidores de nombres
+
+1. Creá una cuenta en Cloudflare, con el mail de la empresa.
+2. Agregá el dominio. Cloudflare va a leer los registros DNS actuales e importarlos.
+3. **Comparalos uno por uno con el inventario 0.2:** MX, SPF, DKIM, DMARC, verificaciones y los A o CNAME de la web. Lo que falte, agregalo a mano. En esta tarea la web sigue apuntando al hosting viejo: todavía no cambia nada visible.
+4. En el panel del registrador, cambiá los servidores de nombres por los dos que te indica Cloudflare.
+5. Esperá a que Cloudflare marque el dominio como **activo**. Puede tardar desde minutos hasta 24 horas.
+6. Mandá y recibí un mail de prueba en una casilla `@tudominio`.
+
+**Terminado cuando:** Cloudflare administra el DNS, el WordPress sigue viéndose y el correo funciona.
+
+## Tarea 11 · Conectar el repositorio a Cloudflare
+
+El sitio se publica como un **Worker con archivos estáticos**: Cloudflare sirve la carpeta `web/` tal cual, sin código ni proceso de build ([ADR-010](decisiones/ADR-010-cloudflare-y-dominio.md)).
+
+1. En la raíz del repositorio, creá `wrangler.jsonc`:
+
+   ```jsonc
+   {
+     // Sitio institucional: Cloudflare sirve la carpeta web/ tal cual
+     "name": "vixel-media-web",
+     "compatibility_date": "2027-01-01", // la fecha del día en que lo crees
+     "assets": {
+       "directory": "./web",
+       "not_found_handling": "404-page"
+     },
+     // Una URL de vista previa por cada Pull Request
+     "preview_urls": true,
+     "previews": {}
+   }
+   ```
+
+   Los nombres de estas opciones salen de la [guía de Cloudflare para sitios estáticos](https://developers.cloudflare.com/workers/static-assets/migrate-from-pages/). Confirmalos ahí al momento de hacerlo, porque pueden cambiar.
+2. En Cloudflare: *Workers & Pages* → *Create* → importar un repositorio de GitHub. Autorizá a Cloudflare a ver la organización `vixel-media` y elegí `platform`.
+3. Activá las compilaciones de vista previa (*preview builds*).
+4. Uní el Pull Request con `wrangler.jsonc` y verificá que el sitio se vea en la dirección `*.workers.dev` que da Cloudflare.
+
+**Terminado cuando:** cada Pull Request muestra un link de vista previa, y lo que entra a `main` se publica solo.
+
+## Tarea 12 · Dominio y HTTPS
+
+1. En el Worker: *Settings* → *Domains & Routes* → agregá el dominio elegido en la decisión D4 (por ejemplo `www.tudominio.com`).
+2. Agregá una regla de redirección para que la otra forma del dominio (con o sin `www`) lleve a la principal.
+3. Cloudflare emite el certificado HTTPS solo. Verificá el candado en el navegador.
+
+**Terminado cuando:** el dominio muestra el sitio nuevo con HTTPS, con y sin `www`.
+
+## Tarea 13 · Verificación y plan de vuelta atrás
+
+**Lista de control:**
+
+- [ ] Chrome, Firefox, Safari (o Edge) y un celular Android o iPhone.
+- [ ] Modo claro y oscuro, y botón de pausa de animaciones.
+- [ ] Formulario o contacto directo (según D1).
+- [ ] Enlaces, imágenes, fuentes e ícono: ninguno da 404.
+- [ ] Las direcciones viejas de WordPress redirigen bien.
+- [ ] El correo `@tudominio` manda y recibe.
+- [ ] La página de privacidad está enlazada.
+
+**Plan de vuelta atrás:** si algo grave falla, en Cloudflare se quita el dominio del Worker y se vuelve a apuntar el registro de la web al hosting viejo. El WordPress sigue intacto mientras el hosting esté contratado. No canceles el hosting hasta cerrar esta etapa y confirmar dónde queda el correo.
+
+**Terminado cuando:** todos los puntos de la lista están tildados y pasaron al menos 7 días sin problemas.
+
+## Tarea 14 · Cerrar la etapa (juntos)
+
+1. Desactivá GitHub Pages (*Settings* → *Pages*) y borrá `.github/workflows/deploy-pages.yml` en un Pull Request.
+2. Si se decidió en D2, pasá el repositorio a privado.
+3. Actualizá la documentación:
+   - el ADR-010 pasa a "Aceptada";
+   - el ADR-001 pasa a "Reemplazada por ADR-010";
+   - el ADR-007 pasa a "Reemplazada" por el ADR del formulario (Tarea 5);
+   - en `ARQUITECTURA.md`, la Etapa 1 pasa a "Hecha".
+4. Marcá la versión:
    ```
    git tag v0.1.0
    git push origin v0.1.0
    ```
-4. En `ARQUITECTURA.md`, pasar la etapa actual a **2 · Captura** y decidir su destino: planilla o hosting con servidor propio.
+5. Decidí, con el inventario de correo, si el hosting viejo se puede cancelar.
 
-## La etapa 1 está terminada cuando
+## La Etapa 1 está terminada cuando
 
-- [ ] La página está online en `vixel-media.github.io/platform/`.
-- [ ] Se ve bien en celular y compu, en modo claro y oscuro.
-- [ ] El formulario pasa las cinco pruebas de la Tarea 4.
-- [ ] Ninguna fuente ni archivo da error 404.
-- [ ] Todo entró a `main` por Pull Request.
-- [ ] Existe la versión `v0.1.0`.
+- [ ] El sitio está en el dominio, con HTTPS, con y sin `www`.
+- [ ] Funciona en los navegadores principales, en celular y compu, en modo claro y oscuro.
+- [ ] Ninguna consulta real se puede perder (decisión D1 aplicada).
+- [ ] Hay texto de privacidad y no queda `noindex`.
+- [ ] El correo funciona y las direcciones viejas redirigen.
+- [ ] Cada Pull Request tiene vista previa en Cloudflare.
+- [ ] GitHub Pages está desactivado y existe la versión `v0.1.0`.
