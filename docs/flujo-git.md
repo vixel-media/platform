@@ -83,4 +83,10 @@ Los cambios de la base de datos (Etapa 2) también siguen este ciclo: cada migra
 
 - **"Your branch is behind"**: alguien (o vos, en GitHub) unió cambios. Hacé `git pull`.
 - **Te equivocaste de rama antes de hacer commit:** `git switch -c rama-correcta` se lleva tus cambios a una rama nueva.
+- **Falló la publicación en GitHub Pages (pestaña *Actions*):**
+  - Abrí la ejecución en rojo y leé el error del paso que falló.
+  - **No uses *Re-run jobs*.** El reintento vuelve a empaquetar el sitio dentro de la misma ejecución, el paso "Publicar" encuentra dos paquetes (`Multiple artifacts named "github-pages"`) y falla siempre.
+  - En su lugar, entrá a *Actions* → *Publicar en GitHub Pages* → **Run workflow** (rama `main`). Eso arranca una ejecución nueva y limpia.
+  - Si el error habla de problemas de GitHub (`Fetching artifact metadata failed`), mirá [githubstatus.com](https://www.githubstatus.com/) y probá más tarde.
+  - Mientras tanto, el sitio sigue mostrando la última versión que se publicó bien: no se rompe.
 - **Cualquier otro error:** copiá el mensaje completo y pasáselo a Claude antes de probar comandos que borren cosas.
