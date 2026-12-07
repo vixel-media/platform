@@ -1,0 +1,538 @@
+/*
+  Layout y componentes de la landing.
+  Se escribe pensando primero en el celular y se agranda con @media.
+*/
+
+/* ---------- Contenedores ---------- */
+
+.container {
+  width: min(100% - 2 * var(--space-5), var(--container));
+  margin-inline: auto;
+}
+
+.container--narrow {
+  width: min(100% - 2 * var(--space-5), var(--container-narrow));
+}
+
+.section {
+  padding-block: var(--space-8);
+}
+
+/* Al saltar desde el menú, deja aire bajo el encabezado fijo */
+.section[id] {
+  scroll-margin-top: var(--space-5);
+}
+
+.section--alt {
+  background: var(--color-surface-alt);
+}
+
+.section__intro {
+  max-width: 60ch;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Encabezado ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+/* Navegación: en celular se oculta (la página es corta y se recorre bajando). */
+.site-nav {
+  display: none;
+  gap: var(--space-5);
+}
+
+.site-nav a {
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--color-text);
+}
+
+@media (min-width: 760px) {
+  .site-nav {
+    display: flex;
+  }
+}
+
+/* Botón de tema: sin JavaScript no hay botón (el tema sigue al dispositivo). */
+.theme-toggle {
+  display: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+:root[data-theme] .theme-toggle {
+  display: grid;
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+/* ---------- Portada (hero) ---------- */
+
+.hero {
+  padding-block: var(--space-8) var(--space-7);
+}
+
+.hero__inner {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.eyebrow {
+  margin-bottom: var(--space-3);
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.highlight {
+  color: var(--color-highlight);
+}
+
+.lead {
+  max-width: 52ch;
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+
+.hint {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Maqueta de tablero: solo decorativa (aria-hidden en el HTML) */
+.mock {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.mock__chrome {
+  display: flex;
+  gap: 6px;
+}
+
+.mock__chrome span {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+
+.mock__kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.mock__kpi {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+}
+
+.mock__line,
+.mock__value {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+
+.mock__line--short {
+  width: 45%;
+}
+
+.mock__value {
+  width: 70%;
+  height: 16px;
+  background: var(--color-highlight);
+}
+
+.mock__kpi + .mock__kpi .mock__value {
+  width: 55%;
+  background: var(--color-accent);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  height: 140px;
+}
+
+.bars span {
+  flex: 1;
+  border-radius: var(--radius-sm) var(--radius-sm) 4px 4px;
+}
+
+.bars span:nth-child(1) {
+  height: 35%;
+  background: var(--brand-yellow);
+}
+
+.bars span:nth-child(2) {
+  height: 55%;
+  background: var(--brand-orange);
+}
+
+.bars span:nth-child(3) {
+  height: 45%;
+  background: color-mix(in srgb, var(--brand-orange) 50%, var(--brand-red));
+}
+
+.bars span:nth-child(4) {
+  height: 75%;
+  background: color-mix(in srgb, var(--brand-orange) 25%, var(--brand-red));
+}
+
+.bars span:nth-child(5) {
+  height: 95%;
+  background: var(--brand-red);
+}
+
+@media (min-width: 860px) {
+  .hero__inner {
+    grid-template-columns: 1.25fr 1fr;
+  }
+
+  .bars {
+    height: 180px;
+  }
+}
+
+/* ---------- Botón ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-6);
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-action-bg);
+  color: var(--color-action-text);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  cursor: progress;
+  filter: grayscale(0.4);
+  opacity: 0.7;
+  transform: none;
+}
+
+.button--secondary {
+  border: 1.5px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.button--secondary:hover {
+  border-color: var(--color-text-muted);
+  filter: none;
+}
+
+/* ---------- Tarjetas y pasos ---------- */
+
+.cards,
+.steps {
+  display: grid;
+  gap: var(--space-5);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card,
+.steps li {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.card p,
+.steps p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.card__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--brand-orange) 14%, transparent);
+  color: var(--color-accent);
+}
+
+.card__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.steps {
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: var(--space-4);
+  border-radius: 999px;
+  background: var(--color-action-bg);
+  color: var(--color-action-text);
+  font-family: var(--font-heading);
+  font-weight: 800;
+}
+
+@media (min-width: 760px) {
+  .cards,
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Formulario ----------
+   Clases que usa el formulario de la Tarea 2 (ver docs/plan-etapa-1.md).
+   El estado de error se marca con aria-invalid="true" en el campo. */
+
+.form {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-weight: 600;
+}
+
+.field__optional {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.field__input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+textarea.field__input {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.field__input:focus-visible {
+  outline-offset: 1px;
+}
+
+.field__input[aria-invalid="true"],
+.field--checkbox input[aria-invalid="true"] {
+  border-color: var(--color-error);
+  outline-color: var(--color-error);
+}
+
+.field__error {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--color-error);
+  font-size: var(--text-sm);
+}
+
+.field__error:empty {
+  min-height: 0;
+}
+
+.field--checkbox {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  column-gap: var(--space-3);
+}
+
+.field--checkbox input {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.25em;
+  accent-color: var(--color-action-bg);
+}
+
+.field--checkbox .field__error {
+  grid-column: 1 / -1;
+}
+
+.form-status {
+  margin: 0;
+  font-weight: 600;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status[data-state="success"] {
+  color: var(--color-success);
+}
+
+.form-status[data-state="error"] {
+  color: var(--color-error);
+}
+
+/* ---------- Pie ---------- */
+
+.site-footer {
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer strong {
+  color: var(--color-text);
+}
+
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Mascota en un color: la oscura en modo claro y la clara en modo oscuro */
+.logo-mono--light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-mono--dark {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .logo-mono--light {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .logo-mono--dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .logo-mono--light {
+  display: block;
+}

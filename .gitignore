@@ -1,0 +1,23 @@
+# Archivos que Git no sube nunca.
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor (se comparte solo la lista de extensiones recomendadas)
+.vscode/*
+!.vscode/extensions.json
+
+# Python (etapa 3 en adelante)
+__pycache__/
+*.pyc
+.venv/
+
+# Node (por si algún día se usa)
+node_modules/
+
+# Secretos: claves y contraseñas NUNCA van al repositorio
+.env
+.env.*
+!.env.example
