@@ -1,10 +1,21 @@
 # platform
 
-Landing y plataforma de Vixel Media.
+Plataforma digital de Vixel Media, consultora de datos y tecnología.
 
-Hoy (etapa 1) es la home estática de Vixel Media, consultora de datos y tecnología, con un formulario para pedir una sesión de claridad que valida los datos y los muestra en la consola del navegador. No guarda nada todavía. Se publica sola en GitHub Pages cada vez que cambia `web/` en `main`.
+El proyecto se construye por etapas ([hoja de ruta](docs/proyecto/02-etapas-de-desarrollo.md)):
+1. sitio institucional en el dominio de la empresa;
+2. base de datos central en PostgreSQL (Supabase);
+3. aplicación privada para clientes, proyectos, facturación, gastos y horas;
+4. panel de indicadores;
+5. estabilización.
 
-## Ver la página en tu compu
+**Hoy (Etapa 0 · Relevamiento)** el repositorio tiene el sitio institucional:
+- la home de Vixel Media, con modo claro y oscuro y efectos visuales;
+- un formulario para pedir una sesión de claridad, que valida los datos pero todavía no los guarda.
+
+Se publica en [vixel-media.github.io/platform](https://vixel-media.github.io/platform/) cada vez que cambia `web/` en `main`. En la Etapa 1 pasa a Cloudflare, en el dominio propio.
+
+## Ver el sitio en tu compu
 
 ```
 cd web
@@ -19,26 +30,37 @@ Si hacés doble clic en `index.html`, la página se ve pero el formulario no fun
 
 ```
 platform/
-├── web/                  ← lo que se publica (HTML, CSS, JS, fuentes, imágenes)
+├── web/                  ← sitio institucional (lo que se publica)
 │   ├── index.html
 │   ├── css/              ← tokens.css (marca), base.css, layout.css, effects.css
 │   ├── js/
 │   │   ├── theme.js      ← modo claro/oscuro
 │   │   ├── motion.js     ← animaciones encendidas o en pausa
-│   │   ├── contract.js   ← contrato de datos del registro
+│   │   ├── contract.js   ← contrato de datos del formulario
 │   │   ├── form.js       ← lógica del formulario
 │   │   ├── submit/       ← adaptadores de envío (el "enchufe")
 │   │   └── fx/           ← efectos visuales: pixeles, 2.5D, glitch
 │   ├── fonts/
 │   └── img/
-├── docs/                 ← arquitectura, contrato, plan y decisiones (ADR)
-└── .github/workflows/    ← publicación automática
+├── docs/                 ← proyecto, arquitectura, planes, contrato y decisiones (ADR)
+└── .github/workflows/    ← publicación en GitHub Pages (hasta la Etapa 1)
+
+Se suman en próximas etapas: wrangler.jsonc (Cloudflare), supabase/ (esquema),
+etl/ (Python) y app/ (aplicación privada). Los datos reales van en datos/, que nunca se sube.
 ```
 
 ## Documentación
 
-- [Arquitectura](docs/ARQUITECTURA.md): etapas, costuras y convenciones.
-- [Contrato del registro](docs/contrato-registro.md): campos y reglas.
-- [Plan de la etapa 1](docs/plan-etapa-1.md): tareas y consignas.
-- [Flujo de trabajo con Git](docs/flujo-git.md): ramas, commits y Pull Requests.
-- [Decisiones](docs/decisiones/README.md): registro de decisiones de arquitectura.
+**Proyecto**
+- [01 · Descripción y alcance](docs/proyecto/01-descripcion-y-alcance.md): qué se construye y para qué.
+- [02 · Etapas de desarrollo](docs/proyecto/02-etapas-de-desarrollo.md): hoja de ruta y criterios de salida.
+
+**Técnica**
+- [Arquitectura](docs/ARQUITECTURA.md): componentes, estructura, costuras, ambientes, seguridad y decisiones pendientes.
+- [Decisiones (ADR)](docs/decisiones/README.md): por qué se eligió cada cosa.
+- [Contrato del registro](docs/contrato-registro.md): campos del formulario y su futura tabla.
+- [Flujo de trabajo con Git](docs/flujo-git.md): ramas, commits, Pull Requests y qué nunca se sube.
+
+**Planes de trabajo**
+- [Etapa 0 · Relevamiento y preparación](docs/plan-etapa-0.md) ← etapa actual
+- [Etapa 1 · Publicación del sitio](docs/plan-etapa-1.md)

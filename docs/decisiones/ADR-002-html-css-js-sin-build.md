@@ -1,6 +1,6 @@
 # ADR-002 · HTML, CSS y JS sin herramienta de construcción
 
-- Estado: Aceptada
+- Estado: Aceptada para el sitio (`web/`). La aplicación privada (Etapa 3) tendrá su propia decisión (D5)
 - Fecha: 2026-12-04
 
 ## Contexto

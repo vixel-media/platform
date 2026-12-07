@@ -1,4 +1,4 @@
-# Archivos que Git no sube nunca.
+# Archivos que Git no sube nunca (ver docs/decisiones/ADR-012-seguridad-y-datos.md).
 
 # Sistema operativo
 Thumbs.db
@@ -9,7 +9,7 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 
-# Python (etapa 3 en adelante)
+# Python (etl/, desde la Etapa 2)
 __pycache__/
 *.pyc
 .venv/
@@ -17,7 +17,25 @@ __pycache__/
 # Node (por si algún día se usa)
 node_modules/
 
+# Cloudflare (Etapa 1): archivos locales de wrangler
+.wrangler/
+.dev.vars
+
+# Supabase CLI (Etapa 2): archivos temporales locales
+supabase/.temp/
+supabase/.branches/
+
 # Secretos: claves y contraseñas NUNCA van al repositorio
 .env
 .env.*
 !.env.example
+
+# Datos reales: planillas, exportaciones y backups NUNCA van al repositorio.
+# Se trabajan en la carpeta local datos/.
+datos/
+*.xlsx
+*.xlsm
+*.xls
+*.dump
+*.backup
+*.sql.gz

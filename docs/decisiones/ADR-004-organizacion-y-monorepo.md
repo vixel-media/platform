@@ -1,6 +1,6 @@
 # ADR-004 · Organización `vixel-media` y repositorio público único
 
-- Estado: Aceptada
+- Estado: Aceptada. La visibilidad pública se revisa en la Etapa 0 (decisión D2, [ADR-012](ADR-012-seguridad-y-datos.md))
 - Fecha: 2026-12-04
 
 ## Contexto

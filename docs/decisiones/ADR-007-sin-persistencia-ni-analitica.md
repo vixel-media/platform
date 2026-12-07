@@ -1,6 +1,6 @@
 # ADR-007 · Etapa 1 sin guardar datos ni analítica; UTM en el registro
 
-- Estado: Aceptada
+- Estado: Aceptada hasta publicar el sitio en el dominio (Etapa 1, Tareas 5 y 6)
 - Fecha: 2026-12-04
 
 ## Contexto
