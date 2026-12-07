@@ -1,0 +1,381 @@
+/*
+  Efectos visuales: estilo digital pixelado y 2.5D.
+
+  Todo lo que se mueve vive acá y en js/fx/. Si <html> tiene
+  data-motion="off" (botón de pausa o "reducir movimiento" del
+  dispositivo), nada se anima.
+*/
+
+/* ---------- Lienzos de efectos (no reciben clics) ---------- */
+
+.fx-field,
+.fx-glow {
+  position: absolute;
+  pointer-events: none;
+}
+
+.fx-field {
+  inset: 0;
+  z-index: 0;
+  /* Más tenue donde está el texto, para no ensuciar la lectura */
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.25) 0 50%, #000 78%);
+}
+
+@media (min-width: 860px) {
+  .fx-field {
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.2) 0 38%, #000 62%);
+  }
+}
+
+/* La llama va DETRÁS del objeto: el objeto nunca se ve incompleto */
+.fx-glow {
+  z-index: -1;
+}
+
+.sprite,
+.scene__back {
+  isolation: isolate;
+}
+
+.hero {
+  position: relative;
+  overflow-x: clip;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Escena 2.5D ----------
+   Planos 2D a distintas profundidades (translateZ) dentro de un espacio
+   con perspectiva. js/fx/scene.js mueve --tilt-x y --tilt-y. */
+
+.scene {
+  perspective: 1100px;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+}
+
+.scene__stage {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(8deg + var(--tilt-x, 0deg))) rotateY(calc(-14deg + var(--tilt-y, 0deg)));
+}
+
+.scene__back {
+  width: 80%;
+  transform: translateZ(0);
+  filter: drop-shadow(0 22px 28px rgb(0 0 0 / 0.14));
+}
+
+.scene .mock {
+  box-shadow: none;
+}
+
+/* La mascota flota al costado del tablero: su llama sube por el espacio libre */
+.scene__front {
+  position: absolute;
+  right: -9%;
+  bottom: -14%;
+  width: 34%;
+  transform: translateZ(130px);
+}
+
+.scene__shadow {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -18%;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.18), transparent);
+  transform: translateZ(-90px);
+}
+
+/* ---------- Mascota ---------- */
+
+.sprite {
+  position: relative;
+  animation: sprite-float 5.5s ease-in-out infinite;
+}
+
+.sprite img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sprite__ghost {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+@keyframes sprite-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+/* ---------- Glitch ----------
+   Desplazamientos y cortes horizontales con los colores de la marca.
+   Dura 0,45 s (igual que DURATION en js/fx/glitch.js). */
+
+.is-glitching:not(.sprite) {
+  animation: glitch-text 0.45s steps(1, end) both;
+}
+
+@keyframes glitch-text {
+  0% {
+    text-shadow: -3px 0 var(--brand-red), 3px 0 var(--brand-yellow);
+    transform: translateX(2px);
+    clip-path: inset(0 0 55% 0);
+  }
+
+  20% {
+    text-shadow: 3px 0 var(--brand-red), -2px 0 var(--brand-yellow);
+    transform: translateX(-3px) skewX(-6deg);
+    clip-path: inset(40% 0 15% 0);
+  }
+
+  40% {
+    text-shadow: -2px 0 var(--brand-red), 2px 0 var(--brand-yellow);
+    transform: translateX(1px);
+    clip-path: inset(0 0 0 0);
+  }
+
+  60% {
+    text-shadow: 2px 0 var(--brand-yellow);
+    transform: translateX(-2px) skewX(4deg);
+    clip-path: inset(62% 0 0 0);
+  }
+
+  80%,
+  100% {
+    text-shadow: none;
+    transform: none;
+    clip-path: none;
+  }
+}
+
+.sprite.is-glitching .sprite__img {
+  animation: glitch-jitter 0.45s steps(1, end) both;
+}
+
+.sprite.is-glitching .sprite__ghost--red {
+  animation: glitch-ghost-red 0.45s steps(1, end) both;
+}
+
+.sprite.is-glitching .sprite__ghost--yellow {
+  animation: glitch-ghost-yellow 0.45s steps(1, end) both;
+}
+
+@keyframes glitch-jitter {
+  0% {
+    transform: translateX(3px);
+    clip-path: inset(0 0 0 0);
+  }
+
+  25% {
+    transform: translate(-4px, 1px);
+    clip-path: inset(0 0 38% 0);
+  }
+
+  50% {
+    transform: translate(2px, -1px);
+    clip-path: inset(30% 0 0 0);
+  }
+
+  75%,
+  100% {
+    transform: none;
+    clip-path: none;
+  }
+}
+
+@keyframes glitch-ghost-red {
+  0% {
+    opacity: 0.9;
+    transform: translateX(-9px);
+    clip-path: inset(12% 0 68% 0);
+  }
+
+  20% {
+    transform: translate(-5px, 2px);
+    clip-path: inset(52% 0 22% 0);
+  }
+
+  40% {
+    transform: translateX(-11px);
+    clip-path: inset(30% 0 48% 0);
+  }
+
+  60% {
+    transform: translateX(-4px);
+    clip-path: inset(74% 0 6% 0);
+  }
+
+  80%,
+  100% {
+    opacity: 0;
+    transform: none;
+    clip-path: none;
+  }
+}
+
+@keyframes glitch-ghost-yellow {
+  0% {
+    opacity: 0.9;
+    transform: translateX(8px);
+    clip-path: inset(60% 0 18% 0);
+  }
+
+  20% {
+    transform: translate(11px, -2px);
+    clip-path: inset(20% 0 62% 0);
+  }
+
+  40% {
+    transform: translateX(5px);
+    clip-path: inset(44% 0 34% 0);
+  }
+
+  60% {
+    transform: translateX(9px);
+    clip-path: inset(6% 0 80% 0);
+  }
+
+  80%,
+  100% {
+    opacity: 0;
+    transform: none;
+    clip-path: none;
+  }
+}
+
+/* ---------- Entrada de la portada (escaneo en 8 cuadros) ---------- */
+
+:root[data-motion="on"] .intro {
+  animation: scan-in 0.6s steps(8, end) both;
+  animation-delay: calc(var(--d, 0) * 120ms);
+}
+
+@keyframes scan-in {
+  from {
+    clip-path: inset(-16px 100% -16px 0);
+  }
+
+  to {
+    clip-path: inset(-16px -16px -16px -16px);
+  }
+}
+
+/* ---------- Aparición al hacer scroll (desde la profundidad) ---------- */
+
+:root.fx-ready[data-motion="on"] [data-reveal] {
+  transition:
+    opacity 0.5s steps(5, end),
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root.fx-ready[data-motion="on"] [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: perspective(900px) translate3d(0, 34px, -140px) rotateX(18deg);
+}
+
+/* ---------- Tarjetas como planos que se despegan ---------- */
+
+.cards,
+.steps {
+  perspective: 900px;
+}
+
+.card,
+.steps li {
+  transition:
+    opacity 0.5s steps(5, end),
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.2s steps(2, end);
+}
+
+:root[data-motion="on"] .card.is-revealed:hover,
+:root[data-motion="on"] .steps li.is-revealed:hover {
+  transform: translateY(-6px) rotateX(4deg);
+  transition-duration: 0.25s;
+}
+
+.card:hover,
+.steps li:hover {
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--brand-orange) 35%, transparent);
+}
+
+/* Números de los pasos: pixeles cuadrados con sombra de pixel */
+.steps li::before {
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--brand-yellow);
+}
+
+.card__icon {
+  border-radius: 2px;
+}
+
+/* ---------- Botón de pausa ---------- */
+
+.motion-toggle {
+  display: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+:root[data-motion] .motion-toggle {
+  display: grid;
+}
+
+.motion-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.motion-toggle .icon-play,
+:root[data-motion="off"] .motion-toggle .icon-pause {
+  display: none;
+}
+
+:root[data-motion="off"] .motion-toggle .icon-play {
+  display: block;
+}
+
+/* ---------- Animaciones en pausa ---------- */
+
+:root[data-motion="off"] .sprite,
+:root[data-motion="off"] .intro,
+:root[data-motion="off"] .is-glitching,
+:root[data-motion="off"] .is-glitching * {
+  animation: none;
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 859px) {
+  .scene {
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .scene__front {
+    width: 32%;
+    right: -6%;
+  }
+}

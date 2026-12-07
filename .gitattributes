@@ -1,0 +1,10 @@
+# Finales de línea iguales en todas las computadoras (evita cambios
+# fantasma entre Windows y el resto).
+* text=auto eol=lf
+
+# Archivos binarios: Git no los toca
+*.ttf binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.ico binary

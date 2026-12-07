@@ -1,0 +1,70 @@
+/*
+  Tokens de diseño de Vixel Media.
+  Cada valor de la marca se escribe UNA sola vez acá; el resto del CSS usa
+  estas variables. Si la marca cambia, se cambia este archivo y nada más.
+
+  Modo claro/oscuro: light-dark(valor claro, valor oscuro) elige solo según
+  el esquema activo. Ese esquema lo decide el dispositivo, salvo que la
+  persona lo cambie con el botón (js/theme.js pone data-theme en <html>).
+*/
+
+:root {
+  color-scheme: light dark;
+
+  /* Paleta de marca */
+  --brand-orange: #FF5733;
+  --brand-red: #C70039;
+  --brand-yellow: #FFC300;
+  --brand-light: #FAFAFA;
+  --brand-dark: #111111;
+
+  /* Colores por rol (contrastes revisados para lectura: WCAG AA) */
+  --color-bg: light-dark(var(--brand-light), var(--brand-dark));
+  --color-surface: light-dark(#FFFFFF, #1B1B1B);
+  --color-surface-alt: light-dark(#F2F2F2, #161616);
+  --color-border: light-dark(#E2E2E2, #2E2E2E);
+  --color-text: light-dark(var(--brand-dark), #F2F2F2);
+  --color-text-muted: light-dark(#555555, #B3B3B3);
+  --color-accent: light-dark(var(--brand-red), var(--brand-orange));
+  --color-highlight: light-dark(var(--brand-orange), var(--brand-yellow));
+  --color-action-bg: light-dark(var(--brand-red), var(--brand-orange));
+  --color-action-text: light-dark(#FFFFFF, var(--brand-dark));
+  --color-focus: light-dark(var(--brand-red), var(--brand-yellow));
+  --color-error: light-dark(#B3002F, #FF7A85);
+  --color-success: light-dark(#1E7A46, #5BD08A);
+
+  /* Tipografía */
+  --font-heading: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Hind Madurai", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text-2xl: clamp(2.1rem, 1.4rem + 3vw, 3.4rem);
+  --line-height: 1.6;
+
+  /* Espacios (escala de 4 px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Formas */
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 10px 30px rgb(0 0 0 / 0.07);
+  --container: 1080px;
+  --container-narrow: 640px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
